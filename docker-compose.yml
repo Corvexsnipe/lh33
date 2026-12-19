@@ -1,0 +1,49 @@
+# Single-app Docker Compose deployment for Coolify.
+# All media/QR images live in MySQL — the app container is stateless.
+# If you already run MySQL elsewhere, keep only the `app` service and set
+# MYSQL_URL in Coolify's environment panel instead.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    # Coolify routes the public domain to this port.
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      # Keep MYSQL_PASSWORD URL-safe (no @ : / # ? etc.)
+      MYSQL_URL: ${MYSQL_URL:-mysql://luma:${MYSQL_PASSWORD:-mysql}@db:3306/lumahearts}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      FRONTEND_URL: ${PUBLIC_APP_URL:-http://localhost:3000}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:3000}
+      MAX_IMAGE_MB: ${MAX_IMAGE_MB:-10}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-LUMA HEARTS <no-reply@lumahearts.com>}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    # Media lives in LONGBLOB columns — allow packets larger than max image size.
+    command: ["--max-allowed-packet=67108864"]
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-lumahearts}
+      MYSQL_USER: ${MYSQL_USER:-luma}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-mysql}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  mysql-data:

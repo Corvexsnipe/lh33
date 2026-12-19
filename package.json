@@ -1,0 +1,17 @@
+{
+  "name": "luma-hearts",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "setup": "node scripts/setup-local.js",
+    "dev": "node scripts/check-local-env.js && node scripts/dev-local.js",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "db:init": "node backend/scripts/init-db.js",
+    "media:import": "node backend/scripts/import-legacy-media.js",
+    "admin:create": "node backend/scripts/create-admin.js",
+    "qrs:rebuild": "node backend/scripts/rebuild-qr-images.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

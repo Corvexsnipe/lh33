@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+
+# build output
+.next
+dist
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# runtime data (private uploads, generated QR images)
+uploads
+
+# env files — keep .env.example committable
+.env*
+!.env.example
+
+# local operational exports (card IDs, QR sheets)
+local-exports
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
+.vercel

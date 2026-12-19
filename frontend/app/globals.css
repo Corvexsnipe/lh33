@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { background: #fff8f3; color: #351620; }
+input, textarea, select { @apply w-full rounded-xl border border-rose/20 bg-white/90 px-4 py-3 outline-none transition focus:border-rose focus:ring-4 focus:ring-rose/10; }
+label { @apply text-sm font-semibold text-wine; }
+button, .btn { @apply inline-flex items-center justify-center rounded-full bg-rose px-5 py-3 font-semibold text-white shadow-romantic transition hover:-translate-y-0.5 hover:bg-wine disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-secondary { @apply border border-rose/25 bg-white text-rose shadow-none hover:bg-blush/40; }
+.card { @apply rounded-3xl border border-rose/10 bg-white/85 p-6 shadow-romantic backdrop-blur; }
+.table th { @apply px-3 py-2 text-left text-xs uppercase tracking-wide text-wine/70; }
+.table td { @apply border-t border-rose/10 px-3 py-3 text-sm; }
+.section { @apply mx-auto max-w-7xl px-5 py-16; }
+.heart-gradient { background: radial-gradient(circle at 10% 10%, rgba(248,215,220,.9), transparent 30%), radial-gradient(circle at 90% 0%, rgba(183,110,121,.28), transparent 30%), linear-gradient(135deg,#fff8f3,#fff,#f8d7dc); }

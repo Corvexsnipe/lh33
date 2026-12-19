@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/dist
+**/uploads
+**/.env*
+!**/.env.example
+local-exports
+.git
+*.log
+*.md
+luma-design.tar.gz
+docker-compose.yml
+Dockerfile
+scripts/*.test.js
+scripts/.startup-test-*
